@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { useFormStatus } from "react-dom";
 import { loginAction } from "@/lib/admin-actions";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,9 @@ interface LoginFormProps {
 }
 
 export function LoginForm({ hasError }: LoginFormProps) {
+  // Signed out: do not leave the last admin conversation in this tab.
+  useEffect(() => sessionStorage.removeItem("admin-chat"), []);
+
   return (
     <form action={loginAction} className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">

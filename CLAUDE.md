@@ -18,7 +18,7 @@ There is no test framework wired up.
 - **TypeScript** with `strict: true`, `@/*` path alias maps to the project root
 - **Tailwind CSS v4** (PostCSS plugin); theme tokens are CSS variables defined in `app/globals.css`
 - **shadcn/ui** (new-york style, neutral base) — components live in `components/ui/`, generator config in `components.json`. Use `cn()` from `lib/utils.ts` for class merging
-- **AI SDK 7** (`ai`, `@ai-sdk/react`, `@ai-sdk/workflow`), **Vercel Workflows** (`workflow`), and **Vercel Sandbox** (`@vercel/sandbox`) are pre-installed for the workshop chapters
+- **AI SDK 7** (`ai`, `@ai-sdk/react`, `@ai-sdk/workflow`), **Vercel Workflows** (`workflow`), and **Vercel Sandbox** (`@vercel/sandbox`) power the two agents; see "Agents" in README.md
 - **lucide-react** for icons
 
 ## Environment

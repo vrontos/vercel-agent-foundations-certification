@@ -17,7 +17,8 @@ export async function loginAction(formData: FormData): Promise<void> {
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     maxAge: COOKIE_MAX_AGE,
-    path: "/admin",
+    // "/" because the admin API lives under /api/admin, outside /admin.
+    path: "/",
   });
   redirect("/admin");
 }

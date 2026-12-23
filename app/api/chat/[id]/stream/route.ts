@@ -1,13 +1,14 @@
-/**
- * This is where we'll add a route for resuming a stream for an agent chat.
- *
- * During the workshop you will wire this up in the Workflows chapter.
- *
- * Workshop docs: https://ship-sf-agent-foundations-docs.vercel.app/docs/workflow
- */
+import { resumeChat, stopChat } from "@/lib/chat-api";
+import { chatFlow } from "@/lib/workflows/chat-flow";
 
-export const POST = async () =>
-  new Response(
-    "Not implemented yet — finish the Workflows workshop step to enable this route.",
-    { status: 501 },
-  );
+type Context = { params: Promise<{ id: string }> };
+
+/** Reconnect to a running or finished answer. */
+export async function GET(request: Request, { params }: Context) {
+  return resumeChat(request, (await params).id, chatFlow);
+}
+
+/** Stop the answer. A return that was already filed keeps running. */
+export async function DELETE(_request: Request, { params }: Context) {
+  return stopChat((await params).id, chatFlow);
+}
